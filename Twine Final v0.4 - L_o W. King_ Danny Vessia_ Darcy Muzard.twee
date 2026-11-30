@@ -1,0 +1,342 @@
+:: StoryTitle
+Twine Final - Léo W. King, Danny Vessia, Darcy Muzard
+
+
+:: StoryData
+{
+  "ifid": "FFDAF48E-1720-473E-AE8B-3F0E16C13BDF",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Main menu",
+  "tag-colors": {
+    "header": "blue",
+    "footer": "purple",
+    "STARTUP": "blue",
+    "startup": "yellow",
+    "Drift": "green",
+    "cabinDrift": "purple",
+    "background-video": "blue",
+    "no-footer": "blue",
+    "minor-event": "orange"
+  },
+  "zoom": 1
+}
+
+
+:: \ Drift some more2 {"position":"1425,325","size":"100,100"}
+You keep drifting. It's lonely out here.
+
+[[continue->me2]] 
+
+
+:: Big rock {"position":"1925,325","size":"100,100"}
+[[Water plant->waterplants3]]
+
+[[Watch videotapes->watchtapes3]]
+
+[[Make art->art3]]
+
+
+:: Dark side {"position":"2725,325","size":"100,100"}
+[[continue ->Rescue]] 
+
+[[alt ->darkside ending]]
+
+
+:: Do what must be done {"position":"237.5,925","size":"100,100"}
+
+
+
+:: Drift [Drift] {"position":"325,325","size":"100,100"}
+[[Keep drifting]]
+
+
+:: Drift some more {"position":"750,325","size":"100,100"}
+You keep drifting. It's lonely out here.
+
+[[continue->me1]]
+
+
+:: Drift some more3 {"position":"2225,325","size":"100,100"}
+[[continue->me3]]
+
+
+:: Keep drifting {"position":"450,325","size":"100,100"}
+[[Water plants]]
+
+[[Watch videotapes]]
+
+[[Make art]]
+
+
+:: Main menu [background-video no-footer] {"position":"75,325","size":"100,100"}
+{<video class="bg-video" autoplay muted loop playsinline>
+  <source src="https://github.com/user-attachments/assets/501afbe1-66dd-4a74-87ed-9699e8b2ca9b" type="video/mp4">
+</video>}
+(align:"=><=")+(box:"=X")[(text-size: 2)[Amazing Title TM]
+
+[[Start->in space]]
+
+[[Text for Steven]]]
+
+
+:: Make art [Decision] {"position":"600,450","size":"100,100"}
+You improve a bit on your painting skills, using some of the onboard resources in the process. You paint a landscape of the planet visible from your ship's window.
+
+While looking at your reference, you notice a small speck in the distance. Hopefully nothing to worry about.
+
+(set: $lucidity to it + 15)
+(set: $resources to it -5)
+[[Drift some more]]
+
+
+:: Post Event1 {"position":"1075,325","size":"100,100"}
+[[Water plants->waterplants2]]
+
+[[Watch videotapes->watchtapes2]]
+
+[[Make art->art2]]
+
+
+:: Post Event2 {"position":"1750,325","size":"100,100"}
+NEED FLUFF HERE
+
+[[Keep drifting->Big rock]] 
+
+
+:: Post Event3 {"position":"2575,325","size":"100,100"}
+[[Keep drifting->Dark side]] 
+
+
+:: Pre passage + minor events [header] {"position":"200,625","size":"100,100"}
+{ (set: $lucidityDelta to $lucidity)(set: $resourcesDelta to $resources)(set: $hullIntegrityDelta to $hullIntegrity)
+ (if: (passage:)'s tags contains "minor-event")[
+     (set: $currentevent to (random: 5, 5))]}
+ (if: (passage:)'s tags contains "minor-event")[{(set:$chronoEventId to (passage:)'s name's  3rd)(set:$returnpassage to "Post Event"+(string:$chronoEventId))}(if: $currentevent is 1)[(if:(passage:)'s name is "me"+(string: $chronoEventId))[You are performing experiments one day when the lights suddenly go off. That can’t be good.{(set: $power to false)}
+The darkness lasts for a bit of time, and brings your spirits down as you go. What will you do to fix this?{(set: $nextpassage to (passage:)'s name + " - 2")}
+
+(link: "Fix the problem")[(set: $EventDirectId to 1)(goto: $nextpassage)]
+(link: "Wait it out")[(set: $EventDirectId to 2)(goto: $nextpassage)]]
+
+(else-if: (passage:)'s name is "me"+(string: $chronoEventId)+" - 2")[(if: $EventDirectId is 1)[You take care of the issue with some efficiency. It still takes some energy out of you and necessitates precious resources though(set: $lucidity to it - 5.4)(set: $resources to it - 10)
+
+(link-goto:"Drift some more",$returnpassage)](else-if: $EventDirectId is 2)[Miraculously, the issue takes care of itself after a few hours (which might as well be minutes or days for you). However long it takes, you feel every painful instant of it.(set: $lucidity to it - 10)(set: $resources to it - 15)
+
+(link-goto:"Drift some more",$returnpassage)]{(set: $nextpassage to (passage:)'s name + " - 2")(set: $power to true)}
+]](else-if: $currentevent is 2)[(if:(passage:)'s name is "me"+(string: $chronoEventId))[A bunch of space debris grazes past the ship leaving it full of scratches.(set: $hullIntegrity to it -15){(set: $nextpassage to (passage:)'s name + " - 2")}
+
+(if: $lucidity <= 20)[(link: "I have better things to do")[(set: $EventDirectId to 1)(goto: $nextpassage)]
+
+(print:"~~Fix up the ship~~")](if: $lucidity > 20)[(link: "Fix up the ship")[(set: $EventDirectId to 2)(goto: $nextpassage)]]](if: (passage:)'s name is "me"+(string: $chronoEventId)+" - 2")[(if: $EventDirectId is 2)[(set: $hullIntegrity to it +10)](link-goto:"Drift some more",$returnpassage)]](else-if: $currentevent is 3)[(if:(passage:)'s name is "me"+(string: $chronoEventId))[You are trying to sleep, unsuccessfully, until a loud blaring shakes you from your quasi-slumber. There is an oxygen leak, and you need to go fix it.
+{(set: $nextpassage to (passage:)'s name + " - 2")(set:$lucidity to it -10)}
+(link: "Do what must be done")[(set: $EventDirectId to 1)(goto: $nextpassage)]
+
+(link: "Wait it out")[(set: $EventDirectId to 2)(goto: $nextpassage)]](if: (passage:)'s name is "me"+(string: $chronoEventId)+" - 2")[(if: $EventDirectId is 1)[You frantically go checking the ship stats you mess around with the settings all to find out that there was nothing wrong in the first place. Maybe you are going mad.(set:$lucidity to it - 10)(set: $resources to it - 5)
+(link-goto:"Drift some more",$returnpassage) ](else-if: $EventDirectId is 2)[You’ve been hearing strange sounds for what you think is a few days, unsure of where they're coming from. At this point, you do not know if they are real or not. However, this feels pretty alarming.
+{(set: $nextpassage to (text: "me" +$chronoEventId)  + " - 3")}
+(link: "Check where the alarm is coming from")[(set: $EventDirectId to 3)(goto: $nextpassage)]
+
+(link: "Do nothing")[(set: $EventDirectId to 4)(goto: $nextpassage)]]]
+(if: (passage:)'s name is "me"+(string: $chronoEventId)+" - 3")[(if: $EventDirectId is 3)[You make the realisation that the sounds are all in your head. This reality check stabilises your mental state.(set:$lucidity to it +10)
+
+(link-goto:"Drift some more",$returnpassage)
+](if: $EventDirectId is 4)[You do nothing(set:$resources to it -5)
+
+(link-goto:"Drift some more",$returnpassage)]]
+](else-if: $currentevent is 4)[You're wandering through the ship trying to kill time when you come across some electrical supplies in the lab. You start thinking of all the new opportunities this gives you to entertain yourself for a while.
+{(set: $resources to it +10)(set:$lucidity to it +10)}
+(link-goto:"Drift some more",$returnpassage)](else-if: $currentevent is 5)[(if:(passage:)'s name is "me"+(string: $chronoEventId))[While scrounging around your videotapes for something new to watch, you realise there’s been an error in the tape player that corrupted certain important files. You may want to get that fixed if you enjoy seeing your loved ones’ faces again.{(set: $nextpassage to (text: "me" +$chronoEventId)  + " - 2")(set:$lucidity to it -10)}
+
+(link: "It’s not worth it")[(set: $EventDirectId to 1)(goto: $nextpassage)]
+(link: "Salvage them")[(set: $EventDirectId to 2)(goto: $nextpassage)]](if: (passage:)'s name is "me"+(string: $chronoEventId)+" - 2")[(if: $EventDirectId is 1)[You let it go, deciding your attachment to that past life is doing more harm than good.{(set:$lucidity to it -5)}
+
+(link-goto:"Drift some more",$returnpassage)](if: $EventDirectId is 2)[You do your best to fix the problem. Your tapes matter a lot to you. They represent who you used to be after all. {(set:$lucidity to it +10)(set:$resources to it -5)}
+You even manage to find one you hadn’t seen before, and this one isn’t corrupted!
+
+(link-goto:"Drift some more",$returnpassage)]]](else-if: $currentevent is 6)[event6](else-if: $currentevent is 7)[event7]]
+
+
+
+:: Proceed {"position":"362.5,925","size":"100,100"}
+
+
+
+:: Rescue {"position":"2875,425","size":"100,100"}
+
+
+
+:: Startup [startup] {"position":"100,525","size":"100,100"}
+{(set: $moisture to 8)(set: $lucidity to 55)(set: $resources to 50)(set: $hullIntegrity to 50)(set: $lucidityDelta to 0)(set: $resourcesDelta to 0)(set: $hullIntegrityDelta to 0)(set:$currentevent to 0)(set: $power to true)(set: $plants to true)(set: $nextpassage to 0)}
+
+
+:: Text for Steven [Decision no-footer] {"position":"100,125","size":"100,100"}
+Hi steven
+
+If you want to see code armaggedon go to the pre passage + minor event passage in the tweed file
+
+
+:: Watch videotapes [Decision] {"position":"600,325","size":"100,100"}
+You watch messages from loved ones back home. They make you feel a little less lonely.
+
+(set: $lucidity to it + 20)
+
+[[Drift some more]]
+
+
+:: Water plants [Decision] {"position":"600,200","size":"100,100"}
+(if:$moisture <= 5)[(set: $moisture to 5)] (set: $lucidity to it + 10) (set: $resources to it +5)
+Taking care of your plants gives you a sense of fulfilment and makes you look forward to fresh food!
+
+[[Drift some more]]
+
+
+:: art2 [Decision] {"position":"1250,450","size":"100,100"}
+You improve a bit on your painting skills, using some of the onboard resources in the process. You paint a landscape of the planet visible from your ship's window.
+
+While looking at your reference, you notice a small speck in the distance. Hopefully nothing to worry about.
+
+(set: $lucidity to it + 15)
+(set: $resources to it -5)
+[[continue-> Drift some more2]]
+
+
+:: art3 [Decision] {"position":"2075,450","size":"100,100"}
+You improve a bit on your painting skills, using some of the onboard resources in the process. You paint a landscape of the planet visible from your ship's window.
+
+While looking at your reference, you notice a small speck in the distance. Hopefully nothing to worry about.
+
+(set: $lucidity to it + 15)
+(set: $resources to it -5)
+[[continue->Drift some more3]]
+
+
+:: copy n paste stuff {"position":"300,800","size":"100,100"}
+You are trying to sleep, unsuccessfully, until a loud blaring shakes you from your quasi-slumber. There is an oxygen leak, and you need to go fix it.
+[[Do what must be done]] (-resources)
+	You fix the oxygen leak. Good job, you get to live another day. Alone.
+[[Proceed]]
+
+
+
+:: darkside ending {"position":"2875,225","size":"100,100"}
+
+
+
+:: in space [cabinDrift] {"position":"200,325","size":"100,100"}
+You are lost in space.
+
+[[Drift]]
+
+
+:: me1 [minor-event Decision] {"position":"900,325","size":"100,100"}
+
+
+
+:: me1 - 2 [minor-event Decision] {"position":"900,200","size":"100,100"}
+
+
+
+:: me1 - 3 [minor-event Decision] {"position":"900,75","size":"100,100"}
+
+
+
+:: me2 [minor-event Decision] {"position":"1575,325","size":"100,100"}
+
+
+
+:: me2 - 2 [minor-event Decision] {"position":"1575,200","size":"100,100"}
+
+
+
+:: me2 - 3 [minor-event Decision] {"position":"1575,75","size":"100,100"}
+
+
+
+:: me3 [minor-event Decision] {"position":"2425,325","size":"100,100"}
+
+
+
+:: me3 - 2 [minor-event Decision] {"position":"2425,200","size":"100,100"}
+
+
+
+:: me3 - 3 [minor-event Decision] {"position":"2425,75","size":"100,100"}
+
+
+
+:: post passage [footer] {"position":"100,625","size":"100,100"}
+{(if: $moisture > 0) [(set: $moisture to it -1)]
+(if: $lucidity > 0) [(unless:(passage:)'s tags contains "Decision")[(set: $lucidity to it - 5)]]}
+(set: $roundLucidity to (round: $lucidity))
+(unless: (passage:)'s tags contains "no-footer")[Lucidity: $roundLucidity] (if:  (abs:$lucidity - $lucidityDelta) > 5)[(if: $lucidity - $lucidityDelta >= 0)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:green)[(+ (abs: $roundLucidity - $lucidityDelta))]]]] (else:)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:red)[(- (abs: $roundLucidity - $lucidityDelta))]]]]]
+(unless: (passage:)'s tags contains "no-footer")[Resources: $resources] (if: (abs: $resources - $resourcesDelta) > 0)[(if: $resources - $resourcesDelta >= 0)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:green)[(+ (abs: $resources - $resourcesDelta))]]]] (else:)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:red)[(- (abs: $resources - $resourcesDelta))]]]]]
+(unless: (passage:)'s tags contains "no-footer")[Hull Integrity: $hullIntegrity] (if: (abs: $hullIntegrity - $hullIntegrityDelta) > 0)[(if: $hullIntegrity - $hullIntegrityDelta >= 0)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:green)[(+ (abs: $hullIntegrity - $hullIntegrityDelta))]]]] (else:)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:red)[(- (abs: $hullIntegrity - $hullIntegrityDelta))]]]]](set: $lucidity to (round: $lucidity))
+
+
+:: watchtapes2 [Decision] {"position":"1250,325","size":"100,100"}
+You watch messages from loved ones back home. They make you feel a little less lonely.
+
+(set: $lucidity to it + 20)
+
+[[continue-> Drift some more2]]
+
+
+:: watchtapes3 [Decision] {"position":"2075,325","size":"100,100"}
+You watch messages from loved ones back home. They make you feel a little less lonely.
+
+(set: $lucidity to it + 20)
+
+[[continue->Drift some more3]]
+
+
+:: waterplants2 [Decision] {"position":"1250,200","size":"100,100"}
+(if:$moisture <= 5)[(set: $moisture to 5)] (set: $lucidity to it + 10) (set: $resources to it +5)
+Taking care of your plants gives you a sense of fulfilment and makes you look forward to fresh food!
+
+[[continue-> Drift some more2]]
+
+
+:: waterplants3 [Decision] {"position":"2075,200","size":"100,100"}
+(if:$moisture <= 5)[(set: $moisture to 5)] (set: $lucidity to it + 10) (set: $resources to it +5)
+Taking care of your plants gives you a sense of fulfilment and makes you look forward to fresh food!
+
+[[continue->Drift some more3]]
+
+
+:: StoryStylesheet [stylesheet]
+tw-story[tags~="Drift"] {
+  background-image: url("https://lh3.googleusercontent.com/pw/AP1GczMpdKdImYSDAZKehOY_n14q1BNE8clIBBwbPNgFaG_Q7pAn5fGJNCr4VZDHBK-AJN5W8RE5sHQSBb8psdubly0HFQugACYaOh_RoBmG8PRw5W4XOjybzSeNZ6TdWJgXKTHnQntuenF3A6ixVP6d5o5C=w1625-h914-s-no?authuser=0");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+tw-story[tags~="cabinDrift"] { 					        
+  background-image: url("https://lh3.googleusercontent.com/pw/AP1GczOurojg5ZtUVF_xLtLlTLfsBwGP6uX7xZanqyc8FWEMCvOuRj5vKzJWUzrafHZOdwLBCGWi9BkSh6R3P0Au6gBYkIECRgz3mNkeAa7yXBCK_KbfyL80J-7iPN2dOgs7M4ipPpLo21IB5IiInMYaLImv=w1545-h869-s-no-gm?authuser=0");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  width: 720px;
+  height: auto;
+  z-index: -1;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+tw-story[tags~="background-video"] {
+    background-color: transparent;
+}
+
+@import url('https://fonts.googleapis.com/css?family=Roboto');
+
+tw-story {
+  font-family: 'Roboto', sans-serif;
+}
