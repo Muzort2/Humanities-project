@@ -1,0 +1,481 @@
+:: StoryTitle
+Twine Final - Léo W. King, Danny Vessia, Darcy Muzard
+
+
+:: StoryData
+{
+  "ifid": "FFDAF48E-1720-473E-AE8B-3F0E16C13BDF",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Main menu",
+  "tag-colors": {
+    "header": "blue",
+    "footer": "purple",
+    "STARTUP": "blue",
+    "startup": "yellow",
+    "Drift": "green",
+    "cabinDrift": "purple",
+    "background-video": "blue",
+    "no-footer": "blue",
+    "minor-event": "orange",
+    "me-start": "green",
+    "planetDrift": "yellow"
+  },
+  "zoom": 1
+}
+
+
+:: \ Drift some more2 [planetDrift] {"position":"1425,325","size":"100,100"}
+You keep drifting. It's lonely out here.
+
+[[continue->me2]] {(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Big rock {"position":"1925,325","size":"100,100"}
+The loudest sound you’d ever heard, in the cold, silent vacuum of space. Peering out your window in a panic, you see the consequences. Large chunks of your ship slowly drift past you, as if unaware of the cataclysmic state in which you find yourself. The plants which you had spent time and effort caring for, which had cared for you in return to lift your spirits up, will be scattered across the cosmos until they either fall into a planet’s orbit and burn up or freeze and shatter. What’s worse, the lights go off as well.
+Why did this have to happen to you? You were already in a bad spot (in every sense of the word). Does the universe have it out to get you? Or worse, is it completely ambivalent, aware one of its children is in peril and not doing anything to help them out.
+No time for philosophical questioning right now though. The universe doesn’t care for how much energy you have, you need to get to work.{(set:$BRpower to true)(set:$BRhull to true)(set:$BRstuff to true)(set:$hullIntegrity to it -30)(set: $power to false)(set:$plants to false)(set:$tapes to false)(if:$BRpower)[(set:$resources to it -5)](if:$BRhull)[(set:$hullIntegrity to it -5)]}
+
+[[Fix power]] 
+
+[[Fix hull]] 
+
+[[Salvage belongings]] {(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Dark side [planetDrift] {"position":"2950,325","size":"100,100"}
+Things have been going like normal since that massive rock struck you, until the fateful and inevitable day when your ship’s orbit crossed the horizon and made it into the shadow of your new home planet. While you are here, the sun’s comforting rays are gone and the temperature and light levels on your ship have dropped, no longer being able to rely on the star for such amenities. The darkness is all-encompassing, and rather quite depressing too. {(set:$lucidity to it -5)}
+
+(if:$plants)[ [[Water plants->waterplants4]]](else:)[~~Water plants~~]
+
+(if:$tapes)[ [[Watch videotapes->watchtapes4]]](else:)[~~Watch videotapes~~]
+
+[[Make art->art4]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Drift [Drift] {"position":"325,325","size":"100,100"}
+[[Keep drifting]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Drift some more [planetDrift] {"position":"750,325","size":"100,100"}
+You keep drifting. It's lonely out here.
+
+[[continue->me1]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Drift some more3 [planetDrift] {"position":"2475,325","size":"100,100"}
+[[continue->me3]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Fix hull {"position":"2100,325","size":"100,100"}
+You force yourself to rush to the source of the problem, that damn hull breach. While the surrounding modules of the ship went on lockdown to avoid an implosion, the garden itself where the asteroid made contact is an imploded vacuum. Better work fast before that happens to the rest of the ship.{(set:$BRhull to false)(set:$hullIntegrity to it +10)(if:$BRpower)[(set:$resources to it -5)](if:$BRhull)[(set:$hullIntegrity to it -5)]}
+
+(if:$BRpower is true)[ [[Fix power]] ]
+(if:$BRstuff is true)[ [[Salvage belongings]] ]
+(if:not $BRhull and not $BRpower and not $BRstuff)[ (if:$plants)[ [[Water plants->waterplants3]]]
+
+(if:$tapes)[ [[Watch videotapes->watchtapes3]]]
+
+[[Make art->art3]]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Fix power {"position":"2100,150","size":"100,100"}
+You manage to scan through the dark environment for tools and make your way outside to repair the damaged solar panels. From that point of view, you observe the full extent of the damage done to your ship. It’s bad. Real bad. Good news, the power’s been fixed and your resources stabilise. Bad news, everything else still sucks.{(set:$BRpower to false)(set:$power to true)(if:$BRpower)[(set:$resources to it -5)](if:$BRhull)[(set:$hullIntegrity to it -5)]}
+
+(if:$BRhull is true)[ [[Fix hull]] ]
+(if:$BRstuff is true)[ [[Salvage belongings]] ]
+(if:not $BRhull and not $BRpower and not $BRstuff)[ (if:$plants)[ [[Water plants->waterplants3]]]
+
+(if:$tapes)[ [[Watch videotapes->watchtapes3]]]
+
+[[Make art->art3]]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Keep drifting {"position":"450,325","size":"100,100"}
+[[Water plants]]
+
+[[Watch videotapes]]
+
+[[Make art]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Main menu [background-video no-footer] {"position":"50,325","size":"100,100"}
+{<video class="bg-video" autoplay muted loop playsinline>
+  <source src="https://github.com/user-attachments/assets/501afbe1-66dd-4a74-87ed-9699e8b2ca9b" type="video/mp4">
+</video>}
+(align:"=><=")+(box:"=X")[(text-size: 2)[Forlorn]
+
+[[Start->in space]]
+
+[[Text for Steven]]]
+
+
+:: Make art [Decision] {"position":"600,450","size":"100,100"}
+You improve a bit on your painting skills, using some of the onboard resources in the process. You paint a landscape of the planet visible from your ship's window.
+
+While looking at your reference, you notice a small speck in the distance. Hopefully nothing to worry about.
+
+(set: $lucidity to it + 15)
+(set: $resources to it -5)
+[[Drift some more]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: No hull death [no-footer] {"position":"550,650","size":"100,100"}
+The ship was holding on by a thread until it at one point hit its breaking point. Despite your best efforts at maintaining the ship, it was going through hell and back. Scratches on the ship were accumulating, forcing it to hold on for dear life, eventually tearing several holes wide open. The vacuum of space forcefully sucks everything out of the ship before everything simply implodes. Before you even get to process what just happened, you are reduced down to a human smoothie in a metal shell.
+
+
+
+
+Congrats on failing Forlorn
+
+
+:: No lucidity death [no-footer] {"position":"425,650","size":"100,100"}
+After so long of “surviving” in the void, it seems your mind eventually loses the battle. You’ve been hearing voices of people you once knew (or at least a version of you once knew) calling for you, asking you to return home. And one “day” you attempt to do that very thing. As the airlock opens, the only thing you can think of is the idea of seeing people again, even for one last time.
+
+
+
+
+
+Congrats on failing Forlorn
+
+
+:: No resource death [no-footer] {"position":"675,650","size":"100,100"}
+The plants are gone
+
+
+
+
+
+
+
+
+Congrats on failing Forlorn
+
+
+:: Post Event1 {"position":"1075,325","size":"100,100"}
+[[Water plants->waterplants2]]
+
+[[Watch videotapes->watchtapes2]]
+
+[[Make art->art2]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Post Event2 [cabinDrift] {"position":"1750,325","size":"100,100"}
+Looking out your copula window,  for the hundredth time today, -what even is a day here?  In orbit around this green giant.  Down is up, left is right, right is wrong.  The only sense of direction is the path that the ship is forced to follow, dancing in the midst of a ballad between star, planet and moon.  Why are we out here? Why explore when there is almost nothing here exept the void?
+
+
+
+
+
+I hope the Solamen gets here soon.  I might go mad left to my own devices.
+
+
+
+
+
+Anyway,  you look out your copula window for the hundreth time this... idk.  Admiring the moons orbiting this planet in the distance, you notice that dot you saw earlier getting bigger.  Is it coming closer? Ah well, better that then on from my own deceit.
+
+
+[[Keep drifting->Big rock]] {(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Post Event3 [Drift] {"position":"2800,325","size":"100,100"}
+[[Keep drifting->Dark side]] {(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Pre passage + minor events [header] {"position":"200,650","size":"100,100"}
+{(set: $lucidityDelta to $lucidity)(set: $resourcesDelta to $resources)(set: $hullIntegrityDelta to $hullIntegrity)}
+ (if: (passage:)'s tags contains "me-start")[
+     (set: $currentevent to (random: 1, 7))](if: (passage:)'s tags contains "minor-event")[{(set:$chronoEventId to (passage:)'s name's  3rd)(set:$returnpassage to "Post Event"+(string:$chronoEventId))}(if: $currentevent is 1)[(if:(passage:)'s name is "me"+(string: $chronoEventId))[You are performing experiments one day when the lights suddenly go off. That can’t be good.{(set: $power to false)}
+The darkness lasts for a bit of time, and brings your spirits down as you go. What will you do to fix this?{(set: $nextpassage to (passage:)'s name + " - 2")}
+
+(link: "Fix the problem")[(set: $EventDirectId to 1)(goto: $nextpassage)]
+(link: "Wait it out")[(set: $EventDirectId to 2)(goto: $nextpassage)]]
+
+(else-if: (passage:)'s name is "me"+(string: $chronoEventId)+" - 2")[(if: $EventDirectId is 1)[You take care of the issue with some efficiency. It still takes some energy out of you and necessitates precious resources though(set: $lucidity to it - 5.4)(set: $resources to it - 10)
+
+(link-goto:"Drift some more",$returnpassage)](else-if: $EventDirectId is 2)[Miraculously, the issue takes care of itself after a few hours (which might as well be minutes or days for you). However long it takes, you feel every painful instant of it.(set: $lucidity to it - 10)(set: $resources to it - 15)
+
+(link-goto:"Drift some more",$returnpassage)]{(set: $nextpassage to (passage:)'s name + " - 2")(set: $power to true)}
+]](else-if: $currentevent is 2)[(if:(passage:)'s name is "me"+(string: $chronoEventId))[A bunch of space debris grazes past the ship leaving it full of scratches.{(set: $hullIntegrity to it -15)(set: $nextpassage to (passage:)'s name + " - 2")(set: $resources to it - 5)}
+
+(if: $lucidity <= 20)[(link: "I have better things to do")[(set: $EventDirectId to 1)(goto: $nextpassage)]
+
+(print:"~~Fix up the ship~~")](if: $lucidity > 20)[(link: "Fix up the ship")[(set: $EventDirectId to 2)(goto: $nextpassage)]]](if: (passage:)'s name is "me"+(string: $chronoEventId)+" - 2")[(if: $EventDirectId is 2)[(set: $hullIntegrity to it +10)](link-goto:"Drift some more",$returnpassage)]](else-if: $currentevent is 3)[(if:(passage:)'s name is "me"+(string: $chronoEventId))[You are trying to sleep, unsuccessfully, until a loud blaring shakes you from your quasi-slumber. There is an oxygen leak, and you need to go fix it.
+{(set: $nextpassage to (passage:)'s name + " - 2")(set:$lucidity to it -10)}
+(link: "Do what must be done")[(set: $EventDirectId to 1)(goto: $nextpassage)]
+
+(link: "Wait it out")[(set: $EventDirectId to 2)(goto: $nextpassage)]](if: (passage:)'s name is "me"+(string: $chronoEventId)+" - 2")[(if: $EventDirectId is 1)[You frantically go checking the ship stats you mess around with the settings all to find out that there was nothing wrong in the first place. Maybe you are going mad.{(set:$lucidity to it - 10)(set: $resources to it - 5)}
+(link-goto:"Drift some more",$returnpassage)](else-if: $EventDirectId is 2)[You’ve been hearing strange sounds for what you think is a few days, unsure of where they're coming from. At this point, you do not know if they are real or not. However, this feels pretty alarming.
+{(set: $nextpassage to (text: "me" +$chronoEventId)  + " - 3")}
+(link: "Check where the alarm is coming from")[(set: $EventDirectId to 3)(goto: $nextpassage)]
+
+(link: "Do nothing")[(set: $EventDirectId to 4)(goto: $nextpassage)]]]
+(if: (passage:)'s name is "me"+(string: $chronoEventId)+" - 3")[(if: $EventDirectId is 3)[You make the realisation that the sounds are all in your head. This reality check stabilises your mental state.{(set:$lucidity to it +10)}
+
+(link-goto:"Drift some more",$returnpassage)
+](if: $EventDirectId is 4)[You do nothing{(set:$resources to it -5)}
+
+(link-goto:"Drift some more",$returnpassage)]]
+](else-if: $currentevent is 4)[You're wandering through the ship trying to kill time when you come across some electrical supplies in the lab. You start thinking of all the new opportunities this gives you to entertain yourself for a while.
+{(set: $resources to it +10)(set:$lucidity to it +10)}
+(link-goto:"Drift some more",$returnpassage)](else-if: $currentevent is 5)[(if:(passage:)'s name is "me"+(string: $chronoEventId))[While scrounging around your videotapes for something new to watch, you realise there’s been an error in the tape player that corrupted certain important files. You may want to get that fixed if you enjoy seeing your loved ones’ faces again.{(set: $nextpassage to (text: "me" +$chronoEventId)  + " - 2")(set:$lucidity to it -10)}
+
+(link: "It’s not worth it")[(set: $EventDirectId to 1)(goto: $nextpassage)]
+(link: "Salvage them")[(set: $EventDirectId to 2)(goto: $nextpassage)]](if: (passage:)'s name is "me"+(string: $chronoEventId)+" - 2")[(if: $EventDirectId is 1)[You let it go, deciding your attachment to that past life is doing more harm than good.{(set:$lucidity to it -5)}
+
+(link-goto:"Drift some more",$returnpassage)](if: $EventDirectId is 2)[You do your best to fix the problem. Your tapes matter a lot to you. They represent who you used to be after all. {(set:$lucidity to it +10)(set:$resources to it -5)}
+You even manage to find one you hadn’t seen before, and this one isn’t corrupted!
+
+(link-goto:"Drift some more",$returnpassage)]]](else-if: $currentevent is 6)[(if:(passage:)'s name is "me"+(string: $chronoEventId))[You are trying to sleep, unsuccessfully, until a loud blaring shakes you from your quasi-slumber. There is an oxygen leak, and you need to go fix it.{(set: $nextpassage to (text: "me" +$chronoEventId)  + " - 2")(set: $lucidity to it -10)}
+
+(link-goto: "Do what must be done", $nextpassage)](if: (passage:)'s name is "me"+(string: $chronoEventId)+" - 2")[You fix the oxygen leak. Good job, you get to live another day. Alone.{(set:$resources to it - 10)}
+
+(link-goto:"Drift some more",$returnpassage)]](else-if: $currentevent is 7)[While in the control centre, you notice a small blipping light on one of the panels. It seems someone is trying to reach you! Their message is quite corrupted, but you can parse out the general scentences: 
+
+"... %ll0 ... H#ll@?   Hello?    General Broadcast:   Solamen t0*... Asphodel... D& yU@  R#ad...."
+
+(link-goto:"Drift some more",$returnpassage)]]
+
+
+
+:: Rescue {"position":"3250,325","size":"100,100"}
+After what feels like an eternity of solitude you receive messages of another ship finally within reach for you to contact. This is your one shot at finally getting out of this physical and mental prison. Hopefully your mental state is in the right condition.
+
+(if:$lucidity >=25)[ [[You contact the ship]]](else:)[~~You contact the ship~~
+
+[[The ship gets away before you’re able to send a message]]]
+
+
+
+{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Salvage belongings {"position":"2100,500","size":"100,100"}
+You figure your first priority should be your own well being, as you can’t do anything if you’ve gone insane. You leave the ship in an attempt to salvage what precious belongings you have left that would’ve otherwise escaped into the dark void of space{(set:$BRstuff to false)(if:(random:1,2) is 1)[(set:$plants to true)](else:)[(set:$tapes to true)](if:$BRpower)[(set:$resources to it -5)](if:$BRhull)[(set:$hullIntegrity to it -5)](set:$lucidity to it +10.4)}
+
+(if:$BRpower is true)[ [[Fix power]] ]
+(if:$BRhull is true)[ [[Fix hull]] ]
+(if:not $BRhull and not $BRpower and not $BRstuff)[ (if:$plants)[ [[Water plants->waterplants3]]](else:)[~~Water plants~~]
+
+(if:$tapes)[ [[Watch videotapes->watchtapes3]]](else:)[~~Watch videotapes~~]
+
+[[Make art->art3]]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Startup [startup] {"position":"100,550","size":"100,100"}
+{(set: $moisture to 8)(set: $lucidity to 55)(set: $resources to 50)(set: $hullIntegrity to 50)(set: $lucidityDelta to 0)(set: $resourcesDelta to 0)(set: $hullIntegrityDelta to 0)(set:$currentevent to 0)(set: $power to true)(set: $plants to true)(set: $nextpassage to 0)(set:$tapes to true)}
+
+
+:: Text for Steven [Decision no-footer] {"position":"100,125","size":"100,100"}
+Hi steven
+
+If you want to see code armaggedon go to the pre passage + minor event passage in the tweed file
+
+Solamen = Latin for *"Solace"*
+
+Asphodel = (greek mythology) The central part of the underworld where ordinary, neutral souls dwell after death—neither rewarded in Elysium nor punished in Tartarus.
+
+
+:: The ship gets away before you’re able to send a message [no-footer] {"position":"3500,500","size":"100,100"}
+You attempt to write a coherent message to your saviors, but your time in isolation makes you forget how to properly interact with others. You stare at a blank monitor, unable to contact the ship while internally panicking and being frustrated at yourself.  You miss the chance to be rescued and they sail far beyond your reach. You come back to your new reality and question whether the ship was just another hallucination. 
+
+
+
+Congrats on completing Forlorn
+
+
+:: Watch videotapes [Decision] {"position":"600,325","size":"100,100"}
+You watch messages from loved ones back home. They make you feel a little less lonely.
+
+(set: $lucidity to it + 20)
+
+[[Drift some more]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: Water plants [Decision] {"position":"600,200","size":"100,100"}
+(if:$moisture <= 5)[(set: $moisture to 5)] (set: $lucidity to it + 10) (set: $resources to it +5)
+Taking care of your plants gives you a sense of fulfilment and makes you look forward to fresh food!
+
+[[Drift some more]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: You contact the ship [no-footer] {"position":"3500,100","size":"100,100"}
+You manage to pull yourself together and write a coherent response to the Solomen. They respond to your call:
+
+"*Response heard. Tethering the Solomen to the Asphodel. Crew on standby.*"
+
+This is it! You’re finally going home! You return changed. With  a new deep appreciation for the life you have. Will you ever set out on another mission? Did the ship survive the whole affair? What have you learned from this?
+
+
+
+
+
+Congrats on completing Forlorn
+
+
+
+:: art2 [Decision] {"position":"1250,450","size":"100,100"}
+You improve a bit on your painting skills, using some of the onboard resources in the process. You paint a landscape of the planet visible from your ship's window.
+
+While looking at your reference, you notice a small speck in the distance. Hopefully nothing to worry about.
+
+(set: $lucidity to it + 15)
+(set: $resources to it -5)
+[[continue-> Drift some more2]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: art3 [Decision] {"position":"2300,450","size":"100,100"}
+You improve a bit on your painting skills, using some of the onboard resources in the process. You paint a landscape of the planet visible from your ship's window.
+
+While looking at your reference, you notice a small speck in the distance. Hopefully nothing to worry about.
+
+(set: $lucidity to it + 15)
+(set: $resources to it -5)
+[[continue->Drift some more3]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: art4 {"position":"3100,450","size":"100,100"}
+It’s hard to depict darkness on a page without using black, but you give yourself the challenge to stimulate your brain. Midway through painting strokes of purples and blues, you fall into a trance and wake back up with a massive distorted mural you don’t recognise in front of you. At least it looks somewhat nice?{(set:$lucidity to it -5)(set: $lucidity to it + 15.4)(set: $resources to it -5)}
+
+[[Drift->Rescue]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: in space [cabinDrift] {"position":"200,325","size":"100,100"}
+You are lost in space.
+
+[[Drift]]
+
+
+:: me1 [minor-event me-start] {"position":"900,325","size":"100,100"}
+{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: me1 - 2 [minor-event Decision] {"position":"900,200","size":"100,100"}
+{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: me1 - 3 [minor-event Decision] {"position":"900,75","size":"100,100"}
+{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: me2 [minor-event me-start] {"position":"1575,325","size":"100,100"}
+{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: me2 - 2 [minor-event Decision] {"position":"1575,200","size":"100,100"}
+{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: me2 - 3 [minor-event Decision] {"position":"1575,75","size":"100,100"}
+{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: me3 [minor-event me-start] {"position":"2650,325","size":"100,100"}
+{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: me3 - 2 [minor-event Decision] {"position":"2650,200","size":"100,100"}
+{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: me3 - 3 [minor-event Decision] {"position":"2650,75","size":"100,100"}
+{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: post passage [footer] {"position":"100,650","size":"100,100"}
+{(if: $moisture > 0) [(set: $moisture to it -1)]
+(if: $lucidity > 0) [(unless:(passage:)'s tags contains "Decision")[(set: $lucidity to it - 5)]]}
+(set: $roundLucidity to (round: $lucidity))
+(unless: (passage:)'s tags contains "no-footer")[Lucidity: $roundLucidity] (if:  (abs:$lucidity - $lucidityDelta) > 5)[(if: $lucidity - $lucidityDelta >= 0)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:green)[(+ (abs: $roundLucidity - $lucidityDelta))]]]] (else:)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:red)[(- (abs: $roundLucidity - $lucidityDelta))]]]]]
+(unless: (passage:)'s tags contains "no-footer")[Resources: $resources] (if: (abs: $resources - $resourcesDelta) > 0)[(if: $resources - $resourcesDelta >= 0)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:green)[(+ (abs: $resources - $resourcesDelta))]]]] (else:)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:red)[(- (abs: $resources - $resourcesDelta))]]]]]
+(unless: (passage:)'s tags contains "no-footer")[Hull Integrity: $hullIntegrity] (if: (abs: $hullIntegrity - $hullIntegrityDelta) > 0)[(if: $hullIntegrity - $hullIntegrityDelta >= 0)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:green)[(+ (abs: $hullIntegrity - $hullIntegrityDelta))]]]] (else:)[(transition: "dissolve")[(transition-delay: 1.5s)[(text-color:red)[(- (abs: $hullIntegrity - $hullIntegrityDelta))]]]]](set: $lucidity to (round: $lucidity))
+
+
+:: watchtapes2 [Decision] {"position":"1250,325","size":"100,100"}
+You watch messages from loved ones back home. They make you feel a little less lonely.
+
+(set: $lucidity to it + 20)
+
+[[continue-> Drift some more2]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: watchtapes3 [Decision] {"position":"2300,325","size":"100,100"}
+You watch messages from loved ones back home. They make you feel a little less lonely.
+
+(set: $lucidity to it + 20)
+
+[[continue->Drift some more3]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: watchtapes4 {"position":"3100,325","size":"100,100"}
+Maybe watching old videos of your loved ones from back home will help you out. To be fair, you’ve seen these same tapes at least 100 times each, but the thought that it might be nighttime for them right now too comforts you.{(set:$lucidity to it -5)(set: $lucidity to it + 20)}
+
+[[Drift->Rescue]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: waterplants2 [Decision] {"position":"1250,200","size":"100,100"}
+(if:$moisture <= 5)[(set: $moisture to 5)] (set: $lucidity to it + 10) (set: $resources to it +5)
+Taking care of your plants gives you a sense of fulfilment and makes you look forward to fresh food!
+
+[[continue-> Drift some more2]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: waterplants3 [Decision] {"position":"2300,200","size":"100,100"}
+(if:$moisture <= 5)[(set: $moisture to 5)] (set: $lucidity to it + 10) (set: $resources to it +5)
+Taking care of your plants gives you a sense of fulfilment and makes you look forward to fresh food!
+
+[[continue->Drift some more3]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: waterplants4 {"position":"3100,200","size":"100,100"}
+(if:$moisture <= 5)[(set: $moisture to 5)] (set: $lucidity to it + 10) (set: $resources to it +5)
+You attempt to stave off the turmoil and water your plants to make yourself feel better about the lack of natural light. They’re going through the same things as you are after all. At least the UV lights are working.{(set:$lucidity to it -5)}
+
+[[Drift->Rescue]]{(if:$lucidity is <=0)[(go-to: "No lucidity death")](if:$hullIntegrity is <= 0)[(go-to: "No hull death")](if:$resources<=0)[(go-to: "No resource death")]}
+
+
+:: StoryStylesheet [stylesheet]
+tw-story[tags~="Drift"] {
+  background-image: url("https://lh3.googleusercontent.com/pw/AP1GczMpdKdImYSDAZKehOY_n14q1BNE8clIBBwbPNgFaG_Q7pAn5fGJNCr4VZDHBK-AJN5W8RE5sHQSBb8psdubly0HFQugACYaOh_RoBmG8PRw5W4XOjybzSeNZ6TdWJgXKTHnQntuenF3A6ixVP6d5o5C=w1625-h914-s-no?authuser=0");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+tw-story[tags~="planetDrift"] { 					        
+  background-image: url("https://lh3.googleusercontent.com/pw/AP1GczOufc2Mu9wVzUuvwo9sOF65sTe4DYO7TrBwtKcGe8pzAEEMrNZEzvQvDn_teoFVmhx5nrhmJw2Rl-4QErHSgHlKjLhiFJUf46Y0zg84aiLOtux2DMs10nYYr_vntVkpkmoNfYH9OOJg5yg6ssraTpvx=w1545-h869-s-no-gm?authuser=0");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+tw-story[tags~="cabinDrift"] { 					        
+  background-image: url("https://lh3.googleusercontent.com/pw/AP1GczOurojg5ZtUVF_xLtLlTLfsBwGP6uX7xZanqyc8FWEMCvOuRj5vKzJWUzrafHZOdwLBCGWi9BkSh6R3P0Au6gBYkIECRgz3mNkeAa7yXBCK_KbfyL80J-7iPN2dOgs7M4ipPpLo21IB5IiInMYaLImv=w1545-h869-s-no-gm?authuser=0");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  width: 720px;
+  height: auto;
+  z-index: -1;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+tw-story[tags~="background-video"] {
+    background-color: transparent;
+}
+
+@import url('https://fonts.googleapis.com/css?family=Roboto');
+
+tw-story {
+  font-family: 'Roboto', sans-serif;
+}
